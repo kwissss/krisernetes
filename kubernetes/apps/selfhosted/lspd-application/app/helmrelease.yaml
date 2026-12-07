@@ -12,6 +12,7 @@ spec:
   values:
     controllers:
       lspd-application:
+        replicas: 0
         annotations:
           reloader.stakater.com/auto: "true"
         containers:
@@ -36,6 +37,8 @@ spec:
         runAsNonRoot: true
         runAsUser: 65534
         runAsGroup: 65534
+        fsGroup: 65534
+        fsGroupChangePolicy: OnRootMismatch
     service:
       app:
         ports:
@@ -50,6 +53,10 @@ spec:
             namespace: network
             sectionName: https-2
     persistence:
+      data:
+        existingClaim: "{{ .Release.Name }}"
+        globalMounts:
+          - path: /data
       tmpfs:
         type: emptyDir
         advancedMounts:

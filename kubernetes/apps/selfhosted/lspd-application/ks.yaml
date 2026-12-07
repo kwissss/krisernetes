@@ -5,8 +5,14 @@ kind: Kustomization
 metadata:
   name: lspd-application
 spec:
+  components:
+    - ../../../../components/kopiur/backup
   interval: 1h
   path: ./kubernetes/apps/selfhosted/lspd-application/app
+  postBuild:
+    substitute:
+      APP: lspd-application
+      KOPIUR_CAPACITY: 1Gi
   prune: true
   sourceRef:
     kind: GitRepository
