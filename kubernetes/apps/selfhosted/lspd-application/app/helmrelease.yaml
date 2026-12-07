@@ -12,14 +12,13 @@ spec:
   values:
     controllers:
       lspd-application:
-        replicas: 0
         annotations:
           reloader.stakater.com/auto: "true"
         containers:
           app:
             image:
-              repository: ghcr.io/spiizor/lspdapplication
-              tag: main@sha256:102da13ac4fdbff7cc00f5a11e79ee376679df7abfff310c94ee8a1d2a1d8f97
+              repository: ghcr.io/kwissss/lspdapplication
+              tag: main@sha256:4eda87eee53ddedfa9172862cd1c01ffd885971f2375b2f52106c2910c50526a
             env:
               DATABASE_PATH: /data/lspd.db
             envFrom:
@@ -35,6 +34,8 @@ spec:
               limits:
                 memory: 300Mi
     defaultPodOptions:
+      imagePullSecrets:
+        - name: ghcr-auth-secret
       securityContext:
         runAsNonRoot: true
         runAsUser: 1000
