@@ -12,14 +12,15 @@ spec:
   values:
     controllers:
       lspd-application:
-        replicas: 0
         annotations:
           reloader.stakater.com/auto: "true"
         containers:
           app:
             image:
               repository: ghcr.io/spiizor/lspdapplication
-              tag: main@sha256:3710c793283963d9d2706b7051712a2a9b5e119881ac035729a7c965fd82bafe
+              tag: main@sha256:102da13ac4fdbff7cc00f5a11e79ee376679df7abfff310c94ee8a1d2a1d8f97
+            env:
+              DATABASE_PATH: /data/lspd.db
             envFrom:
               - secretRef:
                   name: "{{ .Release.Name }}-secret"
@@ -35,9 +36,9 @@ spec:
     defaultPodOptions:
       securityContext:
         runAsNonRoot: true
-        runAsUser: 65534
-        runAsGroup: 65534
-        fsGroup: 65534
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
         fsGroupChangePolicy: OnRootMismatch
     service:
       app:
