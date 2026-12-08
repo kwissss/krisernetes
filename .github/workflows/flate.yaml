@@ -66,16 +66,55 @@ jobs:
             ${{ steps.flate.outputs.diff }}
             ```
 
-  success:
-    if: ${{ !cancelled() }}
-    needs: flate
-    name: Flate - Success
+  test:
+    name: Flate - Test
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Flate
+        uses: home-operations/flate/action@618e44b5785f81a16f64217f0323f0934d638580 # v0.8.2
+
+      # flate diff only renders what a PR touches, so shared components are only checked by a full run
+      - name: Run Flate
+        env:
+          FLATE_PATH: ./kubernetes/apps
+        run: flate test
+
+  zizmor:
+    name: Flate - Zizmor
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Run zizmor
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          advanced-security: false
+          annotations: true
+
+  success:
+    if: ${{ !cancelled() }}
+    needs:
+      - flate
+      - test
+      - zizmor
+    name: Flate - Success
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
       - name: Any jobs failed?
-        if: ${{ contains(needs.*.result, 'failure') }}
+        if: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
         run: exit 1
 
       - name: All jobs passed or skipped?
-        if: ${{ !(contains(needs.*.result, 'failure')) }}
-        run: echo "All jobs passed or skipped" && echo "${{ toJSON(needs.*.result) }}"
+        if: ${{ !(contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')) }}
+        env:
+          RESULTS: ${{ toJSON(needs.*.result) }}
+        run: echo "All jobs passed or skipped" && echo "$RESULTS"
