@@ -18,7 +18,7 @@ spec:
           app:
             image:
               repository: ghcr.io/kwissss/lspdapplication
-              tag: main@sha256:d6251a9c5c2f2ca4d7509f0f79a25adc5e4a983dd3aa182e3b46fcbd54c9579e
+              tag: main@sha256:2cacd197f3b6966b7f41a58939530cff9b692a1732ae02d8c9595d4ad60d9508
             env:
               DATABASE_PATH: /data/lspd.db
             envFrom:
