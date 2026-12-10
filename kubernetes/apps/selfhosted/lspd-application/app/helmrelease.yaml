@@ -21,6 +21,7 @@ spec:
               tag: main@sha256:2cacd197f3b6966b7f41a58939530cff9b692a1732ae02d8c9595d4ad60d9508
             env:
               DATABASE_PATH: /data/lspd.db
+              PORTAL_ADMIN_DISCORD_USER_IDS: "159019823622258689"
             envFrom:
               - secretRef:
                   name: "{{ .Release.Name }}-secret"
