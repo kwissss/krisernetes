@@ -18,7 +18,7 @@ spec:
           app:
             image:
               repository: ghcr.io/n8n-io/n8n
-              tag: 3.6.2@sha256:073bf1e2d5ca68aa319312e70ff1e75bfbaf2e876018e2683fec6b631b904c3d
+              tag: 3.6.2@sha256:e6d17232954915cb69d6dbba17286bdb108a427ea31e550e0dc17dbb4f0f6f14
             env:
               DB_SQLITE_VACUUM_ON_STARTUP: false # >4m+ startup time?
               EXECUTIONS_TIMEOUT: 600
@@ -80,7 +80,7 @@ spec:
           runners:
             image:
               repository: ghcr.io/n8n-io/runners
-              tag: 3.6.2@sha256:909ca7c91e7f5ba5edc86f2c7af7a15e9d5d63958c0f1d54434ebbc4f40cb48a
+              tag: 3.6.2@sha256:a0c4fe39928da81c825a90d34efba1973e6d0f1a886014f023e60992a267f81c
             env:
               GENERIC_TIMEZONE: *timezone
               N8N_RUNNERS_AUTH_TOKEN: *runnersAuthToken
