@@ -10,6 +10,11 @@ machine:
     - k8s.internal
   features:
     diskQuotaSupport: true
+  # talos-logs-relay listens here on the host network.
+  logging:
+    destinations:
+      - endpoint: tcp://127.0.0.1:6050/
+        format: json_lines
   token: op://kubernetes/talos/MACHINE_TOKEN
   type: controlplane
 cluster:
@@ -63,6 +68,11 @@ apiVersion: v1alpha1
 kind: WatchdogTimerConfig
 device: /dev/watchdog0
 timeout: 5m
+---
+apiVersion: v1alpha1
+kind: KmsgLogConfig
+name: talos-logs-relay
+url: tcp://127.0.0.1:6050/
 ---
 apiVersion: v1alpha1
 kind: LinkAliasConfig
