@@ -37,6 +37,7 @@ spec:
     envoy:
       enabled: false
     hubble:
+      eventBufferCapacity: "65535"
       export:
         static:
           enabled: true
@@ -58,11 +59,23 @@ spec:
             - '{"source_pod":["media/qbittorrent-"],"destination_label":["reserved:world"]}'
       metrics:
         enabled:
-          - drop:sourceContext=workload|reserved-identity;destinationContext=workload|reserved-identity
-          - flow:sourceContext=workload|reserved-identity;destinationContext=workload|reserved-identity
+          - drop:labelsContext=source_namespace,destination_namespace;sourceContext=app|reserved-identity;destinationContext=app|reserved-identity
+          - flow:labelsContext=source_namespace,destination_namespace;sourceContext=app|reserved-identity;destinationContext=app|reserved-identity
           - flows-to-world:port;syn-only;sourceContext=workload
+          - icmp:labelsContext=source_namespace,destination_namespace;sourceContext=app|reserved-identity;destinationContext=app|reserved-identity
+          - tcp:labelsContext=source_namespace,destination_namespace;sourceContext=app|reserved-identity;destinationContext=app|reserved-identity
+        dashboards:
+          enabled: true
         serviceMonitor:
           enabled: true
+      relay:
+        enabled: true
+      # The default helm method issues the certificates once and never renews them.
+      tls:
+        auto:
+          method: cronJob
+      ui:
+        enabled: true
     ipam:
       mode: kubernetes
     ipv4NativeRoutingCIDR: "10.42.0.0/16"

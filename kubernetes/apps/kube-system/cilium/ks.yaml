@@ -5,8 +5,13 @@ kind: Kustomization
 metadata:
   name: cilium
 spec:
+  components:
+    - ../../../../components/oidc/policy
   interval: 1h
   path: ./kubernetes/apps/kube-system/cilium/app
+  postBuild:
+    substitute:
+      APP: hubble
   prune: true
   sourceRef:
     kind: GitRepository
