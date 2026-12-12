@@ -16,6 +16,12 @@ spec:
     commonAnnotations:
       fluxcd.controlplane.io/reconcileArtifactEvery: 1h
     instance:
+      components:
+        - source-controller
+        - kustomize-controller
+        - helm-controller
+        - notification-controller
+        - source-watcher
       cluster:
         networkPolicy: false
       sync:
@@ -58,6 +64,7 @@ spec:
                             target:
                               group: helm.toolkit.fluxcd.io
                               kind: HelmRelease
+                        retryInterval: 2m
                     target:
                       group: kustomize.toolkit.fluxcd.io
                       kind: Kustomization
