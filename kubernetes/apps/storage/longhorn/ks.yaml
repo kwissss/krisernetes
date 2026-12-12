@@ -14,9 +14,8 @@ spec:
       APP: longhorn
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: longhorn
   targetNamespace: storage
   wait: true
 ---
@@ -33,7 +32,6 @@ spec:
   path: ./kubernetes/apps/storage/longhorn/jobs
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: longhorn
   targetNamespace: storage

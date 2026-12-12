@@ -9,7 +9,6 @@ spec:
   path: ./kubernetes/apps/selfhosted/lssd-image-uploader/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: lssd-image-uploader
   targetNamespace: selfhosted

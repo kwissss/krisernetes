@@ -15,7 +15,6 @@ spec:
       APP: prowlarr
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: prowlarr
   targetNamespace: media

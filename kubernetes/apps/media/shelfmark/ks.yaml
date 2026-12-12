@@ -15,7 +15,6 @@ spec:
       APP: shelfmark
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: shelfmark
   targetNamespace: media

@@ -16,7 +16,6 @@ spec:
       APP: sonarr-hd
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: sonarr-hd
   targetNamespace: media

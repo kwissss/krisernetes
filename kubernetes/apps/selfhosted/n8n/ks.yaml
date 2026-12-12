@@ -15,7 +15,6 @@ spec:
       KOPIUR_CAPACITY: 15Gi
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: n8n
   targetNamespace: selfhosted
