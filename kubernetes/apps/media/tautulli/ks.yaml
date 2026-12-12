@@ -8,7 +8,6 @@ spec:
   components:
     - ../../../../components/kopiur/backup
     - ../../../../components/oidc/policy
-    - ../../../../components/zeroscaler
   interval: 1h
   path: ./kubernetes/apps/media/tautulli/app
   postBuild:

@@ -21,3 +21,7 @@ spec:
         enabled: true
       serviceMonitor:
         enabled: true
+    silences:
+      enabled: true
+      alertmanager:
+        address: http://kube-prometheus-stack-alertmanager.observability.svc.cluster.local:9093

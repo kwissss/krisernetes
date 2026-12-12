@@ -34,6 +34,15 @@ spec:
         status.conditions.exists(c, c.type == 'Ready' && c.status == 'True') &&
         status.conditions.exists(c, c.type == 'Schedulable' && c.status == 'True')
       skipAfterPreHooks: true
+  # Alertmanager rejects a silence whose matchers all match an empty label.
+  silences:
+    - matchers:
+        - name: alertname
+          value: .+
+          matchType: "=~"
+        - name: alertname
+          value: Watchdog|TalosUpgrade.+|Tuppr.+|UpgradeJobRunningTooLong
+          matchType: "!~"
   hooks:
     pre:
       # spec.drain stops at the first PDB refusal and uncordons. kubectl drain keeps
