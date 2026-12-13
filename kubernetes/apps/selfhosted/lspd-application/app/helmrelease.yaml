@@ -25,6 +25,7 @@ spec:
             env:
               DATABASE_PATH: /data/lspd.db
               PORTAL_ADMIN_DISCORD_USER_IDS: "159019823622258689"
+              TRUST_PROXY: "2"
             envFrom:
               - secretRef:
                   name: "{{ .Release.Name }}-secret"
