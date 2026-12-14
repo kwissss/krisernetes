@@ -64,6 +64,7 @@ spec:
             - name: envoy-internal
               namespace: network
       prometheusSpec:
+        enableAdminAPI: true
         externalUrl: https://prometheus.kris.party
         logFormat: json
         podMonitorSelectorNilUsesHelmValues: false
@@ -85,6 +86,9 @@ spec:
               resources:
                 requests:
                   storage: 100Gi
+        tsdb:
+          chunkEncoding:
+            floats: Xor2
     prometheusOperator:
       logFormat: json
     prometheus-node-exporter:
