@@ -33,6 +33,8 @@ spec:
       # sweeper would never run; the metadata budget applies twice (index blobs too)
       contentCacheSizeMb: 512
       metadataCacheSizeMb: 1024
+    podLabels:
+      app.kubernetes.io/name: kopiur-mover
     # Kopiur's default fsGroup 65532 mismatches the app volumes' group 1000 and would
     # trigger a recursive chown; 1000 also owns the files written to the NFS share
     podSecurityContext:
