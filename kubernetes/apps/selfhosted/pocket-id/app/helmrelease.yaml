@@ -27,6 +27,8 @@ spec:
               PORT: &port 80
               TRUST_PROXY: "true"
               ANALYTICS_DISABLED: "true"
+              # Must be writable and allow exec: v3 runs its database upgrade tool from here
+              CACHE_PATH: /tmp
               LOG_JSON: "true"
               TZ: Europe/Oslo
             envFrom:
