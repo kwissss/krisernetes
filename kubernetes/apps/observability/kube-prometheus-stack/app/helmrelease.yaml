@@ -72,7 +72,7 @@ spec:
         ruleSelectorNilUsesHelmValues: false
         scrapeConfigSelectorNilUsesHelmValues: false
         serviceMonitorSelectorNilUsesHelmValues: false
-        retention: 30d
+        retention: 120d
         retentionSize: 100GB
         resources:
           requests:
