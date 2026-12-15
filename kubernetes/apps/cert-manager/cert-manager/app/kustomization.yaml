@@ -7,3 +7,4 @@ resources:
   - ./clusterissuer.yaml
   - ./grafanadashboard.yaml
   - ./helmrelease.yaml
+  - ./prometheusrule.yaml
