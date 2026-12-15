@@ -3,7 +3,7 @@
 apiVersion: grafana.integreatly.org/v1beta1
 kind: GrafanaDashboard
 metadata:
-  name: victoria-logs-single-node
+  name: kubernetes-volumes
 spec:
   allowCrossNamespaceImport: true
   instanceSelector:
@@ -12,6 +12,4 @@ spec:
   datasources:
     - datasourceName: prometheus
       inputName: DS_PROMETHEUS
-  configMapRef:
-    name: victoria-logs-victorialogs-single-node
-    key: victorialogs-single-node.json
+  url: https://grafana.com/api/dashboards/11454/revisions/14/download

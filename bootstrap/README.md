@@ -44,7 +44,7 @@ graph LR
       Cloudflare tunnel ID (`personal/`). These exist before their
       controllers so nothing deadlocks on a missing Secret.
     - `helmfile/crds.yaml` - CRDs extracted from upstream charts
-      (envoy-gateway, grafana-operator, kopiur, kube-prometheus-stack,
+      (envoy-gateway, grafana-operator, kopiur, prometheus-operator-crds,
       snapshot-controller) and applied directly.
       Installing CRDs out-of-band means Flux Kustomizations that consume
       CRD-backed resources don't need `dependsOn` chains.
