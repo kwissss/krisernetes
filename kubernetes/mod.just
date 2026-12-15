@@ -58,15 +58,37 @@ remount ns app:
     scale_back
     kubectl -n {{ ns }} wait pod --for=condition=ready --selector="app.kubernetes.io/name={{ app }}" --timeout=5m
 
+[doc('Hibernate a CNPG cluster until its Longhorn volumes detach, then resume it')]
+remount-cnpg ns cluster:
+    pvs="$(kubectl -n {{ ns }} get pvc -l cnpg.io/cluster={{ cluster }} -o jsonpath='{.items[*].spec.volumeName}')"
+    resume() {
+        kubectl -n {{ ns }} annotate clusters.postgresql.cnpg.io {{ cluster }} cnpg.io/hibernation-
+    }
+    trap resume EXIT
+    kubectl -n {{ ns }} annotate clusters.postgresql.cnpg.io {{ cluster }} --overwrite cnpg.io/hibernation=on
+    kubectl -n {{ ns }} wait pod --for=delete --selector="cnpg.io/cluster={{ cluster }}" --timeout=5m
+    for pv in $pvs; do
+        kubectl -n storage wait volumes.longhorn.io "$pv" --for=jsonpath='{.status.state}'=detached --timeout=5m
+    done
+    trap - EXIT
+    resume
+    # The Ready condition stays True while hibernated, so wait for the instance count instead
+    instances="$(kubectl -n {{ ns }} get clusters.postgresql.cnpg.io {{ cluster }} -o jsonpath='{.spec.instances}')"
+    kubectl -n {{ ns }} wait clusters.postgresql.cnpg.io {{ cluster }} --for=jsonpath='{.status.readyInstances}'="$instances" --timeout=5m
+
 [doc('Remount every app with an attached Longhorn volume')]
 remount-all:
     apps="$(kubectl -n storage get volumes.longhorn.io -o json \
         | jq -r '.items[] | select(.status.state == "attached") | .status.kubernetesStatus as $k | $k.workloadsStatus[]? | "\($k.namespace) \(.podName)"' \
         | while read -r ns pod; do
-            echo "$ns $(kubectl -n "$ns" get pod "$pod" -o jsonpath='{.metadata.labels.app\.kubernetes\.io/name}')"
+            echo "$ns $(kubectl -n "$ns" get pod "$pod" -o jsonpath='{.metadata.labels.app\.kubernetes\.io/name} {.metadata.labels.cnpg\.io/cluster}')"
         done | sort -u)"
-    while read -r ns app; do
-        just kube remount "$ns" "$app"
+    while read -r ns app cluster; do
+        if [[ -n "$cluster" ]]; then
+            just kube remount-cnpg "$ns" "$cluster"
+        else
+            just kube remount "$ns" "$app"
+        fi
     done <<< "$apps"
 
 [doc('Restore a PVC from kopiur')]
