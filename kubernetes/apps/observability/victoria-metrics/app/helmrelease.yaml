@@ -203,6 +203,12 @@ spec:
         k8sCollector:
           decolorizeFields:
             - _msg
+          msgFields:
+            - message
+            - msg
+            - log
+            - log_message
+            - fields.message
           streamFields:
             - kubernetes.pod_name
             - kubernetes.pod_namespace
