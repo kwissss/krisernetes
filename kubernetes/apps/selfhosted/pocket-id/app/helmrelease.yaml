@@ -30,6 +30,9 @@ spec:
               # Must be writable and allow exec: v3 runs its database upgrade tool from here
               CACHE_PATH: /tmp
               LOG_JSON: "true"
+              OTEL_METRICS_EXPORTER: prometheus
+              OTEL_EXPORTER_PROMETHEUS_HOST: "0.0.0.0"
+              OTEL_EXPORTER_PROMETHEUS_PORT: &metricsPort 9464
               TZ: Europe/Oslo
             envFrom:
               - secretRef:
@@ -66,6 +69,12 @@ spec:
         ports:
           http:
             port: *port
+          metrics:
+            port: *metricsPort
+    serviceMonitor:
+      app:
+        endpoints:
+          - port: metrics
     route:
       app:
         hostnames:
