@@ -11,9 +11,13 @@ spec:
   datasource:
     type: prometheus
     name: prometheus
+    # The dashboards from the victoria-metrics sync job refer to this uid
+    uid: VictoriaMetrics
     access: proxy
     isDefault: true
-    url: http://prometheus-operated.observability.svc.cluster.local:9090
+    jsonData:
+      timeInterval: 20s
+    url: http://vmsingle-victoria-metrics.observability.svc.cluster.local:8428
 ---
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/grafana.integreatly.org/grafanadatasource_v1beta1.json
 apiVersion: grafana.integreatly.org/v1beta1
@@ -30,7 +34,7 @@ spec:
     access: proxy
     jsonData:
       implementation: prometheus
-    url: http://alertmanager-operated.observability.svc.cluster.local:9093
+    url: http://vmalertmanager-victoria-metrics.observability.svc.cluster.local:9093
 ---
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/grafana.integreatly.org/grafanadatasource_v1beta1.json
 apiVersion: grafana.integreatly.org/v1beta1
@@ -48,9 +52,9 @@ spec:
   datasource:
     type: victoriametrics-logs-datasource
     name: victoria-logs
-    uid: victoria-logs
+    uid: VictoriaLogs
     access: proxy
-    url: http://victoria-logs-server.observability.svc.cluster.local:9428
+    url: http://vlsingle-victoria-metrics.observability.svc.cluster.local:9428
     jsonData:
       # Only used when a log has no level field with a known level name; the first match wins.
       # Exact formats (logfmt, zap, klog, Envoy) come before loose words so that a word in the message cannot win.
