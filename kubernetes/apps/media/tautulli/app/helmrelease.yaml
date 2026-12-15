@@ -85,6 +85,8 @@ spec:
         advancedMounts:
           tautulli:
             app:
+              - path: /config/cache
+                subPath: cache
               - path: /config/logs
                 subPath: logs
               - path: /tmp
