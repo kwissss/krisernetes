@@ -18,6 +18,7 @@ spec:
       defaultDataPath: /var/mnt/local-hostpath
       nodeDrainPolicy: allow-if-replica-is-stopped
       concurrentAutomaticEngineUpgradePerNodeLimit: 1
+      orphanResourceAutoDeletion: replica-data;instance
     persistence:
       defaultClassReplicaCount: 1
     longhornGlobalManager:
