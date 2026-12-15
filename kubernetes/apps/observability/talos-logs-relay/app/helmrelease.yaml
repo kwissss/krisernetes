@@ -69,6 +69,8 @@ spec:
       # about 2MB, so the defaults exceed the memory limit during a backlog.
       service:
         flush: 5
+        # info logs an "HTTP status=200" line for every flush
+        log_level: warn
         storage.max_chunks_up: 16
         storage.backlog.mem_limit: 16M
         scheduler.cap: 30
