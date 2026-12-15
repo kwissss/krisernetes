@@ -10,7 +10,7 @@ spec:
     spec:
       url: oci://ghcr.io/home-operations/charts-mirror/longhorn
       ref:
-        tag: 1.13.0
+        tag: 1.13.1
   interval: 1h
   values:
     defaultSettings:
