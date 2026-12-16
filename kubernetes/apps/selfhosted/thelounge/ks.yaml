@@ -12,6 +12,7 @@ spec:
   postBuild:
     substitute:
       APP: thelounge
+      KOPIUR_CAPACITY: 25Gi
   prune: true
   sourceRef:
     kind: ExternalArtifact
