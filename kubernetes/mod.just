@@ -112,17 +112,9 @@ snapshot ns app:
 
 [doc('Snapshot all PVCs with kopiur')]
 snapshot-all:
-    policies="$(kubectl get snapshotpolicies -A --no-headers -o custom-columns=NS:.metadata.namespace,NAME:.metadata.name)"
-    pids=()
-    while read -r ns app; do
-        kubectl kopiur snapshot now -n "$ns" --policy "$app" --wait --timeout 2h < /dev/null &
-        pids+=("$!")
-    done <<< "$policies"
-    failed=0
-    for pid in "${pids[@]}"; do
-        wait "$pid" || failed=1
-    done
-    exit "$failed"
+    # Too many clone engines stopping at once get SIGKILLed and leave orphan iSCSI sessions behind
+    kubectl get snapshotpolicies -A --no-headers -o custom-columns=NS:.metadata.namespace,NAME:.metadata.name \
+        | xargs -P 4 -L 1 sh -c 'kubectl kopiur snapshot now -n "$0" --policy "$1" --wait --timeout 2h < /dev/null'
 
 [arg('state', pattern='suspend|resume')]
 [doc('Suspend or resume kopiur')]
