@@ -21,7 +21,7 @@ spec:
           app:
             image:
               repository: ghcr.io/kwissss/lspdapplication
-              tag: main@sha256:8210ac7fedc439a9c3cca1b938df2a1ac7b4019224985bd96f2abea1386b0790
+              tag: main@sha256:b6f794fa1210695fca293a53a7802de1d233192701c2cda2b7052f9bbf968fbf
             env:
               DATABASE_PATH: /data/lspd.db
               PORTAL_ADMIN_DISCORD_USER_IDS: "159019823622258689"
