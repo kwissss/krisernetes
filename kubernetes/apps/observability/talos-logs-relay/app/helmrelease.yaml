@@ -86,6 +86,7 @@ spec:
             port: 6050
             buffer_size: 256
             chunk_size: 64
+            net.io_timeout: 0
             storage.type: filesystem
         # The "kernel" service duplicates the lines that KmsgLogConfig sends.
         # auditd is about 100 lines/s of permissive SELinux AVC records, and
