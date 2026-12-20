@@ -21,7 +21,7 @@ spec:
           app:
             image:
               repository: ghcr.io/duckysolucky/hypixel-discord-chat-bridge
-              tag: latest@sha256:e431f099afb460b060c9728571cb578ee2fb94073794a41534689def300fbe51
+              tag: latest@sha256:db7f061f7abe7deab7b2a88f00b287b2562d6710752ccda0ab06574c120c3d1c
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
