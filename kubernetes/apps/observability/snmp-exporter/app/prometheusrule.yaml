@@ -8,10 +8,11 @@ spec:
   groups:
     - name: synology.rules
       rules:
-        # 2-10 are maintenance states (repairing, syncing, parity checking during data scrubs, ...)
+        # The MIB defines only 11 (Degrade) and 12 (Crashed) as failures. DSM reports undocumented
+        # values above 12 too, for example 13 during a data scrub.
         - alert: SynologyRaidDegraded
           expr: |-
-            raidStatus >= 11
+            raidStatus == 11 or raidStatus == 12
           for: 5m
           annotations:
             summary: >-
