@@ -1,5 +1,5 @@
 ---
-# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/helm.toolkit.fluxcd.io/helmrelease_v2.json
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
@@ -8,50 +8,19 @@ spec:
   chart:
     kind: OCIRepository
     spec:
-      url: oci://ghcr.io/bjw-s-labs/helm/app-template
+      url: oci://ghcr.io/kwissss/charts/hybridge
       ref:
-        tag: 5.4.0
+        tag: 0.1.1
   interval: 1h
   values:
-    controllers:
-      mining-cult:
-        annotations:
-          reloader.stakater.com/auto: "true"
-        containers:
-          app:
-            image:
-              repository: ghcr.io/duckysolucky/hypixel-discord-chat-bridge
-              tag: latest@sha256:db7f061f7abe7deab7b2a88f00b287b2562d6710752ccda0ab06574c120c3d1c
-            securityContext:
-              allowPrivilegeEscalation: false
-              readOnlyRootFilesystem: true
-              capabilities: { drop: ["ALL"] }
-            resources:
-              requests:
-                cpu: 10m
-                memory: 300Mi
-              limits:
-                memory: 700Mi
-    defaultPodOptions:
-      securityContext:
-        runAsNonRoot: true
-        runAsUser: 1000
-        runAsGroup: 1000
-        fsGroup: 1000
-        fsGroupChangePolicy: Always
+    discord:
+      existingSecret: mining-cult-secret
+    env:
+      HYBRIDGE__DISCORD__SERVER: "963602635720622090"
     persistence:
-      config:
-        existingClaim: "{{ .Release.Name }}"
-        advancedMounts:
-          mining-cult:
-            app:
-              - path: /app/data/auth-cache
-                subPath: auth-cache/
-              - path: /app/config.json
-                subPath: config.json
-              - path: /app/data
-                subPath: data/
-              - path: /app/node_modules/skyhelper-networth/.itemsBackup.json
-                subPath: .itemsBackup.json
-      tmp:
-        type: emptyDir
+      existingClaim: mining-cult
+    monitoring:
+      serviceMonitor:
+        enabled: true
+      prometheusRule:
+        enabled: true
