@@ -96,3 +96,19 @@ spec:
           operator: regex
           value: '[ \[]DBG[ \]]|\[[Dd]ebug\]|\bDEBUG\b'
           level: debug
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/grafana.integreatly.org/grafanadatasource_v1beta1.json
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDatasource
+metadata:
+  name: victoria-traces
+spec:
+  instanceSelector:
+    matchLabels:
+      dashboards: grafana
+  datasource:
+    type: jaeger
+    name: victoria-traces
+    uid: VictoriaTraces
+    access: proxy
+    url: http://vtsingle-victoria-traces.observability.svc.cluster.local:10428/select/jaeger

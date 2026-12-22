@@ -17,6 +17,11 @@ spec:
       existingSecret: mining-cult-secret
     env:
       HYBRIDGE__DISCORD__SERVER: "963602635720622090"
+    extraEnv:
+      - name: OTEL_EXPORTER_OTLP_TRACES_ENDPOINT
+        value: http://vtsingle-victoria-traces.observability.svc.cluster.local:10428/insert/opentelemetry/v1/traces
+      - name: OTEL_SERVICE_NAME
+        value: mining-cult
     persistence:
       existingClaim: mining-cult
     monitoring:

@@ -1,0 +1,18 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/operator.victoriametrics.com/vtsingle_v1.json
+apiVersion: operator.victoriametrics.com/v1
+kind: VTSingle
+metadata:
+  name: victoria-traces
+spec:
+  image:
+    repository: quay.io/victoriametrics/victoria-traces
+    # renovate: datasource=docker depName=quay.io/victoriametrics/victoria-traces
+    tag: v0.13.0
+  retentionMaxDiskSpaceUsageBytes: 9GiB
+  retentionPeriod: 90d
+  storage:
+    storageClassName: openebs-hostpath
+    resources:
+      requests:
+        storage: 10Gi
