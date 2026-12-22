@@ -9,10 +9,10 @@ spec:
     repository: quay.io/victoriametrics/victoria-traces
     # renovate: datasource=docker depName=quay.io/victoriametrics/victoria-traces
     tag: v0.13.0
-  retentionMaxDiskSpaceUsageBytes: 9GiB
-  retentionPeriod: 90d
+  retentionMaxDiskSpaceUsageBytes: 90GiB
+  retentionPeriod: 1y
   storage:
     storageClassName: openebs-hostpath
     resources:
       requests:
-        storage: 10Gi
+        storage: 100Gi
