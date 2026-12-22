@@ -56,6 +56,13 @@ spec:
     access: proxy
     url: http://vlsingle-victoria-metrics.observability.svc.cluster.local:9428
     jsonData:
+      derivedFields:
+        - name: trace_id
+          matcherType: label
+          matcherRegex: span.trace_id
+          url: ${__value.raw}
+          urlDisplayLabel: View trace
+          datasourceUid: VictoriaTraces
       # Only used when a log has no level field with a known level name; the first match wins.
       # Exact formats (logfmt, zap, klog, Envoy) come before loose words so that a word in the message cannot win.
       logLevelRules:
@@ -112,6 +119,14 @@ spec:
     uid: VictoriaTraces
     access: proxy
     url: http://vtsingle-victoria-traces.observability.svc.cluster.local:10428/select/jaeger
+    jsonData:
+      tracesToLogsV2:
+        datasourceUid: VictoriaLogs
+        spanStartTimeShift: -5m
+        spanEndTimeShift: 5m
+        customQuery: true
+        # Hybridge logs the trace ID inside the JSON of the spans field
+        query: 'spans:"${__trace.traceId}"'
 ---
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/grafana.integreatly.org/grafanadatasource_v1beta1.json
 apiVersion: grafana.integreatly.org/v1beta1
@@ -128,3 +143,11 @@ spec:
     uid: VictoriaTracesTempo
     access: proxy
     url: http://vtsingle-victoria-traces.observability.svc.cluster.local:10428/select/tempo
+    jsonData:
+      tracesToLogsV2:
+        datasourceUid: VictoriaLogs
+        spanStartTimeShift: -5m
+        spanEndTimeShift: 5m
+        customQuery: true
+        # Hybridge logs the trace ID inside the JSON of the spans field
+        query: 'spans:"${__trace.traceId}"'
