@@ -1,0 +1,20 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/monitoring.coreos.com/prometheusrule_v1.json
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: tempo-rules
+spec:
+  groups:
+    - name: tempo.rules
+      rules:
+        # Tempo deletes traces by age only, and a hostpath volume does not enforce its size
+        - alert: TempoStorageLarge
+          expr: |-
+            sum(tempodb_backend_bytes_total) > 90 * 1024^3
+          for: 1h
+          annotations:
+            summary: >-
+              Tempo stores {{ $value | humanize1024 }}B of traces, close to the 100Gi planned for it
+          labels:
+            severity: critical

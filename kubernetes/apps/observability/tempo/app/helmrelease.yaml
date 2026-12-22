@@ -1,0 +1,79 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: tempo
+spec:
+  chart:
+    kind: OCIRepository
+    spec:
+      url: oci://ghcr.io/grafana-community/helm-charts/tempo
+      ref:
+        tag: 3.2.2
+  interval: 1h
+  values:
+    global:
+      imageRegistry: mirror.gcr.io
+    tempo:
+      extraEnv:
+        # Without a soft limit the heap grows past the memory limit during long queries
+        - name: GOMEMLIMIT
+          value: 1500MiB
+      metricsGenerator:
+        enabled: true
+        remoteWriteUrl: http://vmsingle-victoria-metrics.observability.svc.cluster.local:8428/api/v1/write
+        storage:
+          path: /var/tempo/metrics
+      overrides:
+        defaults:
+          metrics_generator:
+            processors:
+              - service-graphs
+              - span-metrics
+      queryFrontend:
+        mcp_server:
+          enabled: true
+        # The defaults limit a search to 7 days and a metrics query to 24 hours
+        metrics:
+          max_duration: 0s
+        search:
+          max_duration: 0s
+      reportingEnabled: false
+      resources:
+        requests:
+          cpu: 50m
+          memory: 512Mi
+        limits:
+          memory: 2Gi
+      retention: 8760h
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+            - ALL
+        readOnlyRootFilesystem: true
+      # Grafana streams search results over gRPC on the HTTP port
+      streamOverHttpEnabled: true
+    persistence:
+      enabled: true
+      size: 100Gi
+      storageClassName: openebs-hostpath
+    route:
+      main:
+        enabled: true
+        hostnames:
+          - tempo.kris.party
+        # This port also serves debug and status pages, which need no route
+        matches:
+          - path:
+              type: PathPrefix
+              value: /api
+        parentRefs:
+          - name: envoy-internal
+            namespace: network
+            sectionName: https
+    serviceAccount:
+      automountServiceAccountToken: false
+    serviceMonitor:
+      enabled: true
