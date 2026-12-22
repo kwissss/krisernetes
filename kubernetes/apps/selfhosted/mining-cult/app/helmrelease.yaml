@@ -24,6 +24,10 @@ spec:
         value: mining-cult
     persistence:
       existingClaim: mining-cult
+    podSecurityContext:
+      fsGroup: 1000
+      runAsGroup: 1000
+      runAsUser: 1000
     monitoring:
       serviceMonitor:
         enabled: true
