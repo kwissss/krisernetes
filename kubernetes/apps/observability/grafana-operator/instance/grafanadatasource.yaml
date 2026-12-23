@@ -59,13 +59,13 @@ spec:
       derivedFields:
         - name: trace_id
           matcherType: label
-          matcherRegex: span.trace_id
+          matcherRegex: trace_id
           url: ${__value.raw}
           urlDisplayLabel: View trace in VictoriaTraces
           datasourceUid: VictoriaTraces
         - name: trace_id_tempo
           matcherType: label
-          matcherRegex: span.trace_id
+          matcherRegex: trace_id
           url: ${__value.raw}
           urlDisplayLabel: View trace in Tempo
           datasourceUid: Tempo
@@ -131,8 +131,7 @@ spec:
         spanStartTimeShift: -5m
         spanEndTimeShift: 5m
         customQuery: true
-        # Hybridge logs the trace ID inside the JSON of the spans field
-        query: 'spans:"${__trace.traceId}"'
+        query: 'trace_id:="${__trace.traceId}"'
 ---
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/grafana.integreatly.org/grafanadatasource_v1beta1.json
 apiVersion: grafana.integreatly.org/v1beta1
@@ -155,8 +154,7 @@ spec:
         spanStartTimeShift: -5m
         spanEndTimeShift: 5m
         customQuery: true
-        # Hybridge logs the trace ID inside the JSON of the spans field
-        query: 'spans:"${__trace.traceId}"'
+        query: 'trace_id:="${__trace.traceId}"'
 ---
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/grafana.integreatly.org/grafanadatasource_v1beta1.json
 apiVersion: grafana.integreatly.org/v1beta1
@@ -186,8 +184,7 @@ spec:
         spanStartTimeShift: -5m
         spanEndTimeShift: 5m
         customQuery: true
-        # Hybridge logs the trace ID inside the JSON of the spans field
-        query: 'spans:"${__trace.traceId}"'
+        query: 'trace_id:="${__trace.traceId}"'
       tracesToMetrics:
         datasourceUid: VictoriaMetrics
         spanStartTimeShift: -1h
