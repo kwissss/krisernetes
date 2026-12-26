@@ -10,7 +10,7 @@ spec:
     spec:
       url: oci://ghcr.io/kwissss/charts/hybridge
       ref:
-        tag: 0.1.7
+        tag: 0.1.8
   interval: 1h
   values:
     discord:
