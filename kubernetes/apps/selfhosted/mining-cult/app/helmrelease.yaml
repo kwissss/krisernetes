@@ -16,6 +16,7 @@ spec:
     discord:
       existingSecret: mining-cult-secret
     env:
+      HYBRIDGE__DISCORD__ADMIN_USERS: "159019823622258689,745283602631229470"
       HYBRIDGE__DISCORD__SERVER: "963602635720622090"
     extraEnv:
       - name: OTEL_EXPORTER_OTLP_TRACES_ENDPOINT
