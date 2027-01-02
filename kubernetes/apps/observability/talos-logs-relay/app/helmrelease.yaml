@@ -36,11 +36,6 @@ spec:
     rbac:
       create: false
     automountServiceAccountToken: false
-    env:
-      - name: NODE_NAME
-        valueFrom:
-          fieldRef:
-            fieldPath: spec.nodeName
     resources:
       requests:
         cpu: 10m
@@ -89,13 +84,11 @@ spec:
             net.io_timeout: 0
             storage.type: filesystem
         # The "kernel" service duplicates the lines that KmsgLogConfig sends.
-        # auditd is about 100 lines/s of permissive SELinux AVC records, and
-        # dns-resolve-cache is two debug lines per host DNS query. The console
-        # dashboard polls machined every second.
+        # The console dashboard polls machined every second.
         filters:
           - name: grep
             match: talos
-            exclude: $talos-service ^(kernel|auditd|dns-resolve-cache)$
+            exclude: $talos-service ^kernel$
           - name: grep
             match: talos
             logical_op: and
@@ -109,7 +102,6 @@ spec:
           - name: modify
             match: talos
             hard_rename: talos-level level
-            set: node ${NODE_NAME}
         # syslogd puts its message in content, not msg.
         outputs:
           - name: http
