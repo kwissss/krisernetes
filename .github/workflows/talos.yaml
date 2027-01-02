@@ -1,0 +1,54 @@
+---
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+name: "Talos"
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - .github/workflows/talos.yaml
+      - .minijinja.toml
+      - talos/**
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # renovate: datasource=github-releases depName=mitsuhiko/minijinja
+  MINIJINJA_VERSION: "3.1.0"
+
+jobs:
+  validate:
+    name: Talos - Validate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # talosctl must match the Talos version that the PR installs
+      - name: Install Tools
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |-
+          talos_version="$(grep -oP 'factory\.talos\.dev/.+:\Kv\S+' talos/machineconfig.yaml.j2)"
+          minijinja="minijinja-cli-x86_64-unknown-linux-gnu"
+          mkdir -p "${RUNNER_TEMP}/download" "${HOME}/.local/bin"
+          cd "${RUNNER_TEMP}/download"
+          gh release download "${talos_version}" -R siderolabs/talos -p talosctl-linux-amd64 -p sha256sum.txt
+          gh release download "${MINIJINJA_VERSION}" -R mitsuhiko/minijinja -p "${minijinja}.tar.xz" -p "${minijinja}.tar.xz.sha256"
+          sha256sum --check --ignore-missing sha256sum.txt
+          sha256sum --check "${minijinja}.tar.xz.sha256"
+          tar -xJf "${minijinja}.tar.xz" --strip-components=1 "${minijinja}/minijinja-cli"
+          install -m 0755 talosctl-linux-amd64 "${HOME}/.local/bin/talosctl"
+          install -m 0755 minijinja-cli "${HOME}/.local/bin/minijinja-cli"
+          echo "${HOME}/.local/bin" >> "${GITHUB_PATH}"
+
+      - name: Validate Talos Config
+        run: ./talos/validate.sh
