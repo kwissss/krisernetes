@@ -45,8 +45,8 @@ spec:
           matchType: "!~"
   hooks:
     pre:
-      # spec.drain stops at the first PDB refusal and uncordons. kubectl drain keeps
-      # retrying, which lets Longhorn drop its PDBs once the volumes have detached.
+      # tuppr disables the talosctl drain on a single node, and spec.drain is deprecated.
+      # Without a drain, Longhorn cannot detach its volumes before the reboot.
       - name: drain
         image: registry.k8s.io/kubectl:v1.38.0@sha256:7e9c684fa950b451d3e0a1a70f58ed5896873280819abdf83987bddbac65e9c5
         args:
